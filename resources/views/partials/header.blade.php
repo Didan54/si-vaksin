@@ -37,11 +37,6 @@
                     <a class="nav-link" href="#bantuan"><i class="bi bi-telephone me-1.5"></i> Kontak Layanan</a>
                 </li>
             </ul>
-            <div class="d-flex align-items-center gap-2 py-2 py-lg-0">
-                <span class="hero-status-pill">
-                    <i class="bi bi-shield-check"></i> Sistem Resmi Kemenkes RI
-                </span>
-            </div>
         </div>
     </div>
 </nav>
