@@ -89,6 +89,7 @@ class AdminPanelProvider extends PanelProvider
                     ->collapsible(false),
             ])
             ->sidebarWidth('17rem')
+            ->collapsedSidebarWidth('5.25rem')
             ->maxContentWidth('full')
             
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')

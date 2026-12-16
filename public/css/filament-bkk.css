@@ -36,45 +36,88 @@ aside.fi-sidebar .fi-sidebar-header {
     background-color: var(--bkk-sidebar-header) !important;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
     border-top: 3px solid var(--bkk-amber-500);
-    padding: 0 16px !important;
+    padding: 0 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
     box-shadow: none !important;
     --tw-ring-shadow: 0 0 #0000 !important;
 }
 
-/* Sembunyikan tombol chevron bawaan di dalam sidebar header pada desktop (>= 1024px) */
+/* Tombol collapse/expand bawaan Filament di dalam .fi-sidebar-header */
+aside.fi-sidebar .fi-sidebar-header .fi-icon-btn {
+    color: rgba(255, 255, 255, 0.85) !important;
+    border-radius: 8px !important;
+    width: 32px !important;
+    height: 32px !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    transition: background-color 150ms var(--bkk-ease), color 150ms var(--bkk-ease) !important;
+}
+
+aside.fi-sidebar .fi-sidebar-header .fi-icon-btn svg {
+    color: rgba(255, 255, 255, 0.85) !important;
+}
+
+aside.fi-sidebar .fi-sidebar-header .fi-icon-btn:hover {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+aside.fi-sidebar .fi-sidebar-header .fi-icon-btn:hover svg {
+    color: #ffffff !important;
+}
+
 @media (min-width: 1024px) {
-    aside.fi-sidebar .fi-sidebar-header .fi-icon-btn {
-        display: none !important;
+    /* Saat full size: logo + teks di kiri, tombol collapse di kanan header */
+    aside.fi-sidebar.fi-sidebar-open .fi-sidebar-header > div:first-child {
+        min-width: 0;
+        flex: 1 1 auto;
     }
 
-    /* Pastikan logo Kemenkes SELALU tampil utuh & terpusat saat sidebar collapsed */
+    /* Saat collapsed/minimize: logo Kemenkes & tombol expand tertata rapi berdampingan di header */
     aside.fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-header {
-        padding: 0 10px !important;
+        padding: 0 8px !important;
         justify-content: center !important;
+        gap: 6px !important;
     }
 
     aside.fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-header > div:first-child {
         display: flex !important;
         justify-content: center !important;
         align-items: center !important;
-        width: 100% !important;
+        width: auto !important;
         opacity: 1 !important;
         visibility: visible !important;
+        flex-shrink: 0 !important;
     }
 
     aside.fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-header > div:first-child a {
         display: flex !important;
+        align-items: center !important;
         justify-content: center !important;
-        width: 100% !important;
     }
 
     aside.fi-sidebar:not(.fi-sidebar-open) .bkk-brand-wrap {
+        width: auto !important;
         justify-content: center !important;
         gap: 0 !important;
     }
 
+    aside.fi-sidebar:not(.fi-sidebar-open) .bkk-brand-logo {
+        height: 28px !important;
+        width: 28px !important;
+    }
+
     aside.fi-sidebar:not(.fi-sidebar-open) .bkk-brand-text {
         display: none !important;
+    }
+
+    aside.fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-header .fi-icon-btn {
+        width: 28px !important;
+        height: 28px !important;
+        margin: 0 !important;
     }
 
     aside.fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-nav {
@@ -300,7 +343,7 @@ aside.fi-sidebar .fi-sidebar-item-active .fi-sidebar-item-grouped-border .bg-pri
 }
 
 /* ==========================================================================
-   4. TOPBAR, DESKTOP SIDEBAR TOGGLE & IDENTITAS INSTANSI
+   4. TOPBAR & IDENTITAS INSTANSI
    ========================================================================== */
 .fi-topbar nav {
     height: 64px;
@@ -315,57 +358,6 @@ aside.fi-sidebar .fi-sidebar-item-active .fi-sidebar-item-grouped-border .bg-pri
     border-top: 3px solid var(--bkk-teal-600);
     border-bottom: 1px solid var(--bkk-border-dark);
     box-shadow: none;
-}
-
-.bkk-topbar-start-wrap {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-width: 0;
-}
-
-.bkk-desktop-sidebar-toggle {
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 9px;
-    border: 1px solid var(--bkk-border-light);
-    background-color: #f8fafc;
-    color: var(--bkk-navy-900);
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: background-color 150ms var(--bkk-ease), border-color 150ms var(--bkk-ease), color 150ms var(--bkk-ease);
-}
-
-@media (min-width: 1024px) {
-    .bkk-desktop-sidebar-toggle {
-        display: inline-flex;
-    }
-}
-
-.bkk-desktop-sidebar-toggle:hover {
-    background-color: rgba(13, 148, 136, 0.1);
-    border-color: rgba(13, 148, 136, 0.35);
-    color: var(--bkk-teal-700);
-}
-
-.dark .bkk-desktop-sidebar-toggle {
-    background-color: rgba(255, 255, 255, 0.05);
-    border-color: var(--bkk-border-dark);
-    color: #cbd5e1;
-}
-
-.dark .bkk-desktop-sidebar-toggle:hover {
-    background-color: rgba(45, 212, 191, 0.14);
-    border-color: rgba(45, 212, 191, 0.35);
-    color: #5eead4;
-}
-
-.bkk-toggle-icon {
-    width: 20px;
-    height: 20px;
 }
 
 .bkk-topbar-identity {
