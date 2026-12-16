@@ -24,7 +24,8 @@ class HariLiburResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\Card::make()
+                Forms\Components\Section::make('Detail Jadwal Libur')
+                    ->description('Tanggal yang ditambahkan akan otomatis dikunci pada kalender pendaftaran publik')
                     ->schema([
                         // 1. Pemilihan Tanggal Libur
                         Forms\Components\DatePicker::make('tanggal')
@@ -52,6 +53,10 @@ class HariLiburResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->striped()
+            ->emptyStateIcon('heroicon-o-calendar-days')
+            ->emptyStateHeading('Belum Ada Jadwal Hari Libur')
+            ->emptyStateDescription('Tambahkan tanggal libur nasional, cuti bersama, atau libur daerah agar tidak dipilih pada kalender pendaftaran')
             ->columns([
                 Tables\Columns\TextColumn::make('tanggal')
                     ->label('Tanggal Libur')
@@ -84,7 +89,9 @@ class HariLiburResource extends Resource
                     ]),
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
+                Tables\Actions\EditAction::make()
+                    ->modalHeading('Ubah Jadwal Hari Libur')
+                    ->modalWidth('2xl'),
                 Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([

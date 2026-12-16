@@ -72,7 +72,7 @@
     <!-- Baris Bawah Hak Cipta -->
     <div class="footer-bottom py-3 text-center text-white-50 position-relative" style="z-index: 2;">
         <div class="container small">
-            Copyright &copy; {{ date('Y') }} Balai Kekarantinaan Kesehatan Kelas I Sorong. All Rights Reserved.
+            &copy; {{ date('Y') }} Balai Kekarantinaan Kesehatan Kelas II Sorong &mdash; Kementerian Kesehatan Republik Indonesia.
         </div>
     </div>
 </footer>

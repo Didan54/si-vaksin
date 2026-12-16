@@ -2,24 +2,26 @@
 
 namespace App\Filament\Widgets;
 
+use App\Filament\Resources\PendaftaranResource;
 use App\Models\Pendaftaran;
-use Filament\Tables;
+use Filament\Tables\Actions\Action;
+use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 use Filament\Widgets\TableWidget as BaseWidget;
-use Filament\Tables\Columns\TextColumn;
-use Filament\Tables\Actions\Action;
 
 class PendaftarTerbaruWidget extends BaseWidget
 {
-    protected static ?string $heading = 'Antrean Permohonan Masuk (Menunggu Tindakan)';
+    protected static ?string $heading = 'Antrean Permohonan Masuk';
     protected static ?int $sort = 2;
     protected int | string | array $columnSpan = 1;
 
     public function table(Table $table): Table
     {
         return $table
+            ->poll('5s')
             ->query(
                 Pendaftaran::query()
+                    ->with(['vaksins'])
                     ->where('status_pendaftaran', 'Menunggu Verifikasi')
                     ->latest()
                     ->limit(5)
@@ -27,12 +29,13 @@ class PendaftarTerbaruWidget extends BaseWidget
             ->columns([
                 TextColumn::make('nomor_registrasi')
                     ->label('No. Registrasi')
-                    ->weight('bold')
-                    ->color('primary'),
+                    ->weight('semibold')
+                    ->color('primary')
+                    ->extraAttributes(['class' => 'font-mono']),
 
                 TextColumn::make('nama_paspor')
                     ->label('Nama Pemohon')
-                    ->weight('semibold'),
+                    ->weight('medium'),
 
                 TextColumn::make('tanggal_kunjungan')
                     ->label('Rencana Kunjungan')
@@ -50,14 +53,14 @@ class PendaftarTerbaruWidget extends BaseWidget
                 Action::make('proses')
                     ->label('Buka Loket')
                     ->icon('heroicon-m-arrow-top-right-on-square')
-                    ->url(fn (): string => url('/admin/pendaftarans'))
+                    ->url(fn (): string => PendaftaranResource::getUrl('index'))
                     ->button()
                     ->size('xs')
                     ->color('warning'),
             ])
             ->emptyStateHeading('Belum Ada Antrean Menunggu')
-            ->emptyStateDescription('Semua berkas permohonan yang masuk saat ini sudah selesai diverifikasi.')
-            ->emptyStateIcon('heroicon-o-check-circle')
+            ->emptyStateDescription('Seluruh berkas permohonan yang masuk saat ini telah selesai diverifikasi')
+            ->emptyStateIcon('heroicon-o-clipboard-document-check')
             ->paginated(false);
     }
 }

@@ -8,17 +8,22 @@ use Illuminate\Support\Facades\DB;
 class VaksinChart extends ChartWidget
 {
     protected static ?string $heading = 'Distribusi Permohonan Vaksin';
+    protected static ?string $description = 'Proporsi permohonan masuk berdasarkan jenis layanan vaksin';
     protected static ?int $sort = 3;
-
-    // Pasang lebar 1 kolom agar pas berdampingan dengan tabel
+    protected static string $view = 'filament.widgets.vaksin-chart';
     protected int | string | array $columnSpan = 1;
-
-    // Ketinggian chart yang proporsional
     protected static ?string $maxHeight = '260px';
+
+    public function hasChartData(): bool
+    {
+        $datasets = $this->getCachedData()['datasets'] ?? [];
+        $counts = $datasets[0]['data'] ?? [];
+
+        return array_sum($counts) > 0;
+    }
 
     protected function getData(): array
     {
-        // Hitung peminat per jenis vaksin secara dinamis
         $dataVaksin = DB::table('vaksins')
             ->leftJoin('pendaftaran_vaksin', 'vaksins.id', '=', 'pendaftaran_vaksin.vaksin_id')
             ->select('vaksins.nama_vaksin', DB::raw('count(pendaftaran_vaksin.pendaftaran_id) as total'))
@@ -34,11 +39,11 @@ class VaksinChart extends ChartWidget
                     'label' => 'Jumlah Pemohon',
                     'data'  => $counts,
                     'backgroundColor' => [
-                        '#10b981', // Hijau Emerald
-                        '#0ea5e9', // Biru Sky
-                        '#f59e0b', // Kuning Amber
-                        '#8b5cf6', // Ungu
-                        '#ec4899', // Pink
+                        '#0d9488',
+                        '#0284c7',
+                        '#d97706',
+                        '#059669',
+                        '#64748b',
                     ],
                     'borderWidth' => 2,
                 ],
@@ -47,22 +52,21 @@ class VaksinChart extends ChartWidget
         ];
     }
 
-    // MEMATIKAN GARIS-GARIS SKALA AGAR GRAFIK DONAT BERSIH
     protected function getOptions(): array
     {
         return [
             'plugins' => [
                 'legend' => [
                     'display' => true,
-                    'position' => 'bottom', // Keterangan warna vaksin muncul rapi di bawah donat
+                    'position' => 'bottom',
                 ],
             ],
             'scales' => [
                 'x' => [
-                    'display' => false, // Hilangkan sumbu X
+                    'display' => false,
                 ],
                 'y' => [
-                    'display' => false, // Hilangkan garis-garis & angka 0.1, 0.2 di sumbu Y
+                    'display' => false,
                 ],
             ],
         ];

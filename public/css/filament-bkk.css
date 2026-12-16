@@ -1,128 +1,491 @@
 /* ==========================================================================
-   TEMA DASHBOARD BKK SORONG (SNEAT UI & KEMENKES BRANDING)
+   SI-VAKSIN ADMIN THEME (BKK KELAS II SORONG — LIGHT & DARK MODE PARITY)
    ========================================================================== */
 
-/* 1. PENYELARASAN HEADER & TOPBAR */
-.fi-topbar {
-    height: 64px !important;
-    min-height: 64px !important;
-    max-height: 64px !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+:root {
+    --bkk-teal-600: #0d9488;
+    --bkk-teal-700: #0f766e;
+    --bkk-teal-400: #2dd4bf;
+    --bkk-surface-light: #ffffff;
+    --bkk-bg-light: #f8fafc;
+    --bkk-border-light: rgba(15, 23, 42, 0.08);
+    --bkk-surface-dark: #111827;
+    --bkk-bg-dark: #090d16;
+    --bkk-border-dark: rgba(255, 255, 255, 0.09);
+    --bkk-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 2. HEADER SIDEBAR */
+/* 1. BRAND LOGO & TOPBAR INSTITUTION IDENTITY */
+.bkk-brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+}
+
+.bkk-brand-wrap.bkk-brand-collapsed {
+    justify-content: center;
+    gap: 0;
+}
+
+.bkk-brand-logo {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.bkk-brand-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.15;
+}
+
+.bkk-brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--bkk-teal-700);
+    white-space: nowrap;
+}
+
+.bkk-brand-subtitle {
+    font-size: 11px;
+    font-weight: 500;
+    color: #64748b;
+    white-space: nowrap;
+    margin-top: 2px;
+}
+
+.dark .bkk-brand-title {
+    color: var(--bkk-teal-400);
+}
+
+.dark .bkk-brand-subtitle {
+    color: #94a3b8;
+}
+
+.bkk-topbar-identity {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+@media (min-width: 640px) {
+    .bkk-topbar-identity {
+        display: flex;
+    }
+}
+
+.bkk-topbar-divider {
+    width: 1px;
+    height: 24px;
+    background-color: var(--bkk-border-light);
+    flex-shrink: 0;
+}
+
+.dark .bkk-topbar-divider {
+    background-color: var(--bkk-border-dark);
+}
+
+.bkk-topbar-copy {
+    min-width: 0;
+    line-height: 1.2;
+}
+
+.bkk-topbar-org {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.bkk-topbar-dept {
+    font-size: 11px;
+    font-weight: 400;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 1px;
+}
+
+.dark .bkk-topbar-org {
+    color: #f1f5f9;
+}
+
+.dark .bkk-topbar-dept {
+    color: #94a3b8;
+}
+
+/* 2. TOPBAR & SIDEBAR HEADER (LIGHT + DARK PARITY) */
+.fi-topbar nav {
+    height: 64px;
+    border-bottom: 1px solid var(--bkk-border-light);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.dark .fi-topbar nav {
+    background-color: rgba(17, 24, 39, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--bkk-border-dark);
+    box-shadow: none;
+}
+
 .fi-sidebar-header {
-    height: 64px !important;
-    min-height: 64px !important;
-    max-height: 64px !important;
-    display: flex !important;
-    align-items: center !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
-    padding: 0 16px !important;
+    height: 64px;
+    min-height: 64px;
+    border-bottom: 1px solid var(--bkk-border-light);
+    padding: 0 16px;
 }
 
-/* Penyesuaian header saat sidebar dalam kondisi collapse (tertutup) */
-.fi-sidebar-closeable:not(.fi-sidebar-open) .fi-sidebar-header {
-    padding: 0 8px !important;
-    justify-content: center !important;
+.dark .fi-sidebar-header {
+    border-bottom: 1px solid var(--bkk-border-dark);
 }
 
-/* Tombol Collapse Bawaan */
-.fi-sidebar-header button {
-    color: #94a3b8 !important;
-    padding: 6px !important;
-    border-radius: 8px !important;
-    transition: all 0.2s ease !important;
+.fi-sidebar-header .fi-icon-btn {
+    border-radius: 8px;
+    transition: background-color 150ms var(--bkk-ease), color 150ms var(--bkk-ease);
 }
 
-.fi-sidebar-header button:hover {
-    color: #ffffff !important;
-    background-color: rgba(255, 255, 255, 0.08) !important;
+/* Pastikan tombol notifikasi & user menu di topbar selalu kontras */
+.fi-topbar .fi-icon-btn {
+    color: #475569;
 }
 
-/* 3. MENU ITEM SIDEBAR (GAYA KAPSUL SNEAT) */
+.fi-topbar .fi-icon-btn:hover {
+    color: #0f172a;
+    background-color: rgba(15, 23, 42, 0.05);
+}
+
+.dark .fi-topbar .fi-icon-btn {
+    color: #cbd5e1;
+}
+
+.dark .fi-topbar .fi-icon-btn:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* 3. NAVIGATION SIDEBAR ITEMS (QUIET CHROME + CRISP ACCENT) */
+.fi-sidebar-nav {
+    padding-top: 20px;
+    padding-bottom: 24px;
+}
+
 .fi-sidebar-item {
-    margin-bottom: 4px !important;
+    margin-bottom: 4px;
 }
 
 .fi-sidebar-item-button {
-    border-radius: 10px !important;
-    padding: 10px 14px !important;
-    font-weight: 500 !important;
-    font-size: 13.5px !important;
-    transform: translateX(0);
-    transition: transform 0.2s ease-in-out, background-color 0.2s ease-in-out, color 0.2s ease-in-out !important;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background-color 150ms var(--bkk-ease), color 150ms var(--bkk-ease);
 }
 
 .fi-sidebar-item-button:hover {
-    background-color: rgba(20, 184, 166, 0.1) !important;
-    color: #14b8a6 !important;
-    transform: translateX(3px) !important;
+    background-color: rgba(13, 148, 136, 0.08);
 }
 
-/* Menu Aktif (Pill Toska Bersinar) */
+.dark .fi-sidebar-item-button:hover {
+    background-color: rgba(45, 212, 191, 0.1);
+}
+
 .fi-sidebar-item-active .fi-sidebar-item-button,
 .fi-sidebar-item-button[aria-current="page"] {
-    background: linear-gradient(72.47deg, #0d9488 0%, #14b8a6 100%) !important;
-    box-shadow: 0 4px 12px 0 rgba(13, 148, 136, 0.35) !important;
+    background-color: var(--bkk-teal-600) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
 }
 
-.fi-sidebar-item-active .fi-sidebar-item-button *,
-.fi-sidebar-item-button[aria-current="page"] * {
+.dark .fi-sidebar-item-active .fi-sidebar-item-button,
+.dark .fi-sidebar-item-button[aria-current="page"] {
+    background-color: rgba(13, 148, 136, 0.24) !important;
+    box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.35);
+}
+
+.fi-sidebar-item-active .fi-sidebar-item-button .fi-sidebar-item-label,
+.fi-sidebar-item-active .fi-sidebar-item-button .fi-sidebar-item-icon,
+.fi-sidebar-item-button[aria-current="page"] .fi-sidebar-item-label,
+.fi-sidebar-item-button[aria-current="page"] .fi-sidebar-item-icon {
     color: #ffffff !important;
     font-weight: 600 !important;
 }
 
-/* 4. LABEL KATEGORI */
-.fi-sidebar-group-label {
-    font-size: 11px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.08em !important;
-    text-transform: uppercase !important;
-    color: #64748b !important;
-    padding-top: 14px !important;
+.dark .fi-sidebar-item-active .fi-sidebar-item-button .fi-sidebar-item-label,
+.dark .fi-sidebar-item-active .fi-sidebar-item-button .fi-sidebar-item-icon,
+.dark .fi-sidebar-item-button[aria-current="page"] .fi-sidebar-item-label,
+.dark .fi-sidebar-item-button[aria-current="page"] .fi-sidebar-item-icon {
+    color: #5eead4 !important;
 }
 
-/* 5. KARTU STATISTIK & CONTAINER TABEL */
-.fi-wi-stats-overview-stat,
-.fi-ta-ctn {
-    border-radius: 16px !important;
-    border: 1px solid rgba(226, 232, 240, 0.8) !important;
-    box-shadow: 0 2px 6px 0 rgba(67, 89, 113, 0.06) !important;
-    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+.fi-sidebar-group-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: #64748b;
+}
+
+.dark .fi-sidebar-group-label {
+    color: #94a3b8;
+}
+
+/* 4. STAT CARDS & SOFT BADGE ICONS */
+.fi-wi-stats-overview-stat {
+    border-radius: 14px !important;
+    border: 1px solid var(--bkk-border-light) !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+    transition: transform 160ms var(--bkk-ease), border-color 160ms var(--bkk-ease), box-shadow 160ms var(--bkk-ease);
 }
 
 .fi-wi-stats-overview-stat:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 14px 0 rgba(67, 89, 113, 0.12) !important;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07) !important;
 }
 
-/* ==========================================================================
-   PERBAIKAN FINAL HEADER SAAT SIDEBAR DITUTUP
-   ========================================================================== */
-
-/* Pastikan tinggi header tetap konsisten 64px dan tidak memanjang ke bawah */
-aside.fi-sidebar:not([style*="width: 17rem"]) .fi-sidebar-header {
-    height: 64px !important;
-    min-height: 64px !important;
-    max-height: 64px !important;
-    padding: 0 10px !important;
-    display: flex !important;
-    flex-direction: row !important;
-    justify-content: space-between !important;
-    align-items: center !important;
+.dark .fi-wi-stats-overview-stat {
+    border: 1px solid var(--bkk-border-dark) !important;
+    box-shadow: none !important;
 }
 
-/* Geser posisi pembungkus logo agar lebih ke tengah saat sidebar ditutup */
-aside.fi-sidebar:not([style*="width: 17rem"]) .fi-sidebar-header > div:first-child {
-    display: flex !important;
-    align-items: center !important;
+.dark .fi-wi-stats-overview-stat:hover {
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    box-shadow: none !important;
+}
+
+.fi-wi-stats-overview-stat-value {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600 !important;
+    letter-spacing: -0.02em;
+}
+
+.fi-wi-stats-overview-stat-icon {
+    width: 32px !important;
+    height: 32px !important;
+    padding: 6px;
+    border-radius: 8px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.bkk-stat-primary .fi-wi-stats-overview-stat-icon {
+    background-color: rgba(13, 148, 136, 0.12);
+    color: #0f766e;
+}
+
+.dark .bkk-stat-primary .fi-wi-stats-overview-stat-icon {
+    background-color: rgba(45, 212, 191, 0.14);
+    color: #5eead4;
+}
+
+.bkk-stat-warning .fi-wi-stats-overview-stat-icon {
+    background-color: rgba(217, 119, 6, 0.12);
+    color: #b45309;
+}
+
+.dark .bkk-stat-warning .fi-wi-stats-overview-stat-icon {
+    background-color: rgba(251, 191, 36, 0.14);
+    color: #fcd34d;
+}
+
+.bkk-stat-info .fi-wi-stats-overview-stat-icon {
+    background-color: rgba(2, 132, 199, 0.12);
+    color: #0369a1;
+}
+
+.dark .bkk-stat-info .fi-wi-stats-overview-stat-icon {
+    background-color: rgba(56, 189, 248, 0.14);
+    color: #7dd3fc;
+}
+
+.bkk-stat-success .fi-wi-stats-overview-stat-icon {
+    background-color: rgba(5, 150, 105, 0.12);
+    color: #047857;
+}
+
+.dark .bkk-stat-success .fi-wi-stats-overview-stat-icon {
+    background-color: rgba(52, 211, 153, 0.14);
+    color: #6ee7b7;
+}
+
+/* 5. TABLES, SECTIONS, & DARK MODE SEARCH PLACEHOLDER */
+.fi-ta-ctn,
+.fi-section {
+    border-radius: 14px !important;
+    border: 1px solid var(--bkk-border-light) !important;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+}
+
+.dark .fi-ta-ctn,
+.dark .fi-section {
+    border: 1px solid var(--bkk-border-dark) !important;
+    box-shadow: none !important;
+}
+
+.fi-ta-row {
+    transition: background-color 140ms var(--bkk-ease);
+}
+
+.fi-input::placeholder,
+.fi-ta-search-field input::placeholder,
+.fi-global-search-field input::placeholder {
+    color: #64748b !important;
     opacity: 1 !important;
-    visibility: visible !important;
-    margin-left: 6px !important; /* Geser sedikit agar lebih ke tengah */
 }
 
-/* Sesuaikan posisi tombol panah agar ikut bergeser secara proporsional */
-aside.fi-sidebar:not([style*="width: 17rem"]) .fi-sidebar-header button {
-    margin-right: 2px !important;
+.dark .fi-input::placeholder,
+.dark .fi-ta-search-field input::placeholder,
+.dark .fi-global-search-field input::placeholder {
+    color: #94a3b8 !important;
+    opacity: 1 !important;
+}
+
+/* 6. EMPTY STATE CHART CONTAINER */
+.bkk-chart-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 240px;
+    padding: 24px 16px;
+}
+
+.bkk-chart-empty-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 9999px;
+    background-color: rgba(13, 148, 136, 0.1);
+    color: #0f766e;
+    margin-bottom: 12px;
+}
+
+.dark .bkk-chart-empty-icon {
+    background-color: rgba(45, 212, 191, 0.14);
+    color: #5eead4;
+}
+
+.bkk-chart-empty-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.dark .bkk-chart-empty-title {
+    color: #f8fafc;
+}
+
+.bkk-chart-empty-desc {
+    font-size: 13px;
+    color: #64748b;
+    max-width: 320px;
+    line-height: 1.5;
+}
+
+.dark .bkk-chart-empty-desc {
+    color: #94a3b8;
+}
+
+/* 7. PROFILE & AUTH CARD POLISH */
+.fi-simple-main {
+    border-radius: 16px !important;
+    border: 1px solid var(--bkk-border-light) !important;
+}
+
+.dark .fi-simple-main {
+    border: 1px solid var(--bkk-border-dark) !important;
+}
+
+/* 8. MODAL BERKAS SINKARKES (LIGHT & DARK PARITY) */
+.bkk-modal-files {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.bkk-modal-file-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background-color: #f8fafc;
+    border: 1px solid var(--bkk-border-light);
+    border-radius: 10px;
+    padding: 14px 16px;
+}
+
+.dark .bkk-modal-file-card {
+    background-color: rgba(255, 255, 255, 0.03);
+    border-color: var(--bkk-border-dark);
+}
+
+.bkk-modal-file-info {
+    min-width: 0;
+}
+
+.bkk-modal-file-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.dark .bkk-modal-file-title {
+    color: #f8fafc;
+}
+
+.bkk-modal-file-desc {
+    font-size: 12px;
+    color: #64748b;
+    margin-top: 2px;
+}
+
+.dark .bkk-modal-file-desc {
+    color: #94a3b8;
+}
+
+.bkk-modal-file-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--bkk-teal-600);
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 150ms var(--bkk-ease);
+}
+
+.bkk-modal-file-btn:hover {
+    background-color: var(--bkk-teal-700);
+}
+
+.bkk-modal-file-icon {
+    width: 15px;
+    height: 15px;
+}
+
+.bkk-modal-file-missing {
+    font-size: 12px;
+    font-weight: 600;
+    color: #dc2626;
+    white-space: nowrap;
+}
+
+.dark .bkk-modal-file-missing {
+    color: #f87171;
 }

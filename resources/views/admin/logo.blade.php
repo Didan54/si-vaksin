@@ -1,23 +1,23 @@
-<div 
+<div
     x-data="{}"
-    class="flex items-center w-full transition-all duration-300 ease-in-out"
-    :class="($store.sidebar && !$store.sidebar.isOpen && $el.closest('.fi-sidebar')) ? 'justify-center' : 'gap-3 px-1'"
+    class="bkk-brand-wrap"
+    :class="($store.sidebar && !$store.sidebar.isOpen && $el.closest('.fi-sidebar')) ? 'bkk-brand-collapsed' : ''"
 >
-    <!-- Logo BKK -->
-    <img 
-        src="{{ asset('images/bkksorong1.gif') }}" 
-        alt="Logo BKK" 
-        class="h-8 w-auto object-contain flex-shrink-0 drop-shadow-sm"
+    <img
+        src="{{ asset('images/bkksorong1.gif') }}"
+        alt="Logo BKK Kelas II Sorong"
+        class="bkk-brand-logo"
     >
 
-    <span 
-        x-show="!$el.closest('.fi-sidebar') || ($store.sidebar ? $store.sidebar.isOpen : true)" 
+    <div
+        x-show="!$el.closest('.fi-sidebar') || ($store.sidebar ? $store.sidebar.isOpen : true)"
         x-transition:enter="transition ease-out duration-200"
-        x-transition:enter-start="opacity-0 -translate-x-1"
-        x-transition:enter-end="opacity-100 translate-x-0"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
         x-cloak
-        class="text-lg font-black tracking-wider text-teal-400 whitespace-nowrap ml-1"
+        class="bkk-brand-text"
     >
-        SI-VAKSIN
-    </span>
+        <span class="bkk-brand-title">SI-VAKSIN</span>
+        <span class="bkk-brand-subtitle">BKK Kelas II Sorong</span>
+    </div>
 </div>

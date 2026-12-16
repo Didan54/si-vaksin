@@ -1,22 +1,32 @@
 @extends('layouts.app')
 
-@section('title', 'Formulir Pendaftaran Vaksinasi - BKK Sorong')
+@section('title', 'Formulir Pendaftaran Vaksinasi - BKK Kelas II Sorong')
 
 @section('content')
 <div class="card card-custom mx-auto" style="max-width: 900px;">
     
     <div class="card-form-header">
-        <h5 class="mb-1 font-utama"><i class="bi bi-file-earmark-medical me-2"></i>Formulir Pendaftaran & Penapisan</h5>
-        <p class="mb-0 small text-white-65">Lengkapi data diri sesuai paspor dan periksa kondisi kesehatan Anda.</p>
+        <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
+            <div>
+                <h5 class="mb-1 font-utama text-white"><i class="bi bi-file-earmark-medical me-2"></i>Formulir Pendaftaran &amp; Penapisan</h5>
+                <p class="mb-0 small" style="color: rgba(255, 255, 255, 0.78);">Lengkapi data diri sesuai paspor dan isi daftar tilik kondisi kesehatan Anda dengan benar.</p>
+            </div>
+            <span class="badge bg-white bg-opacity-10 border border-white border-opacity-25 text-white fw-medium px-3 py-2 align-self-start align-self-sm-center">
+                Wajib Bertanda <span class="text-warning">*</span>
+            </span>
+        </div>
     </div>
 
-    <div class="card-body p-4">
+    <div class="card-body p-3 p-md-4">
 
         <form action="{{ route('pendaftaran.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             <!-- 1. Data Pelaku Perjalanan (Pemohon) -->
-            <h5 class="section-title">1. Data Pelaku Perjalanan (Pemohon)</h5>
+            <h5 class="section-title">
+                <span class="section-step-badge">01</span>
+                <span>Data Pelaku Perjalanan (Pemohon)</span>
+            </h5>
             <div class="row g-3 mb-3">
                 <!-- Baris 1: Nama Paspor & Nama Tambahan -->
                 <div class="col-md-6">
@@ -98,13 +108,16 @@
             </div>
 
             <!-- 2. UNGGAH DOKUMEN PERSYARATAN -->
-            <div class="mb-4">
-                <h5 class="section-title font-utama">2. Unggah Berkas Persyaratan</h5>
+            <div class="mb-4 mt-2">
+                <h5 class="section-title font-utama">
+                    <span class="section-step-badge">02</span>
+                    <span>Unggah Berkas Persyaratan</span>
+                </h5>
                 
-                <div class="alert alert-info py-2 px-3 mb-3 small border-0 d-flex align-items-center gap-2">
-                    <i class="bi bi-info-circle-fill fs-5 text-primary"></i>
+                <div class="alert bkk-info-banner py-2 px-3 mb-3 small d-flex align-items-start align-items-sm-center gap-2">
+                    <i class="bi bi-info-circle-fill fs-5 text-teal-emphasis mt-1 mt-sm-0" style="color: var(--bkk-toska-dark);"></i>
                     <div>
-                        <strong>Ketentuan Format:</strong> Berkas SINKARKES wajib format <strong>PDF</strong>. Paspor & KTP wajib format gambar/foto (<strong>JPG, JPEG, PNG</strong>). Ukuran maksimal <strong>1 MB</strong> per berkas.
+                        <strong>Ketentuan Format:</strong> Berkas SINKARKES wajib format <strong>PDF</strong>. Paspor &amp; KTP wajib format foto (<strong>JPG, JPEG, PNG</strong>). Ukuran maksimal <strong>1 MB</strong> per berkas.
                     </div>
                 </div>
 
@@ -184,7 +197,10 @@
             </div>
 
             <!-- 3. RIWAYAT KARTU VAKSINASI -->
-            <h5 class="section-title">3. Riwayat Kartu Vaksinasi</h5>
+            <h5 class="section-title">
+                <span class="section-step-badge">03</span>
+                <span>Riwayat Kartu Vaksinasi</span>
+            </h5>
             <div class="box-info-vaksin mb-4">
                 <label class="form-label fw-semibold d-block mb-2">Pilih kartu/sertifikat vaksinasi yang Anda miliki saat ini (centang bila ada):</label>
                 <div class="d-flex flex-wrap gap-4">
@@ -215,7 +231,10 @@
             </div>
 
             <!-- 4. PILIH LAYANAN & JADWAL KUNJUNGAN -->
-            <h5 class="section-title">4. Layanan & Rencana Kunjungan</h5>
+            <h5 class="section-title">
+                <span class="section-step-badge">04</span>
+                <span>Layanan &amp; Rencana Kunjungan</span>
+            </h5>
             <p class="text-muted small mb-3">Pilih tanggal rencana kedatangan dan vaksinasi yang ingin diajukan:</p>
 
             <div class="row g-3 mb-4">
@@ -277,7 +296,10 @@
             @enderror
 
             <!-- 5. PENAPISAN KONTRAINDIKASI -->
-            <h5 class="section-title mt-4">5. Daftar Tilik Penapisan Kontraindikasi untuk Vaksinasi</h5>
+            <h5 class="section-title mt-4">
+                <span class="section-step-badge">05</span>
+                <span>Daftar Tilik Penapisan Kontraindikasi Vaksinasi</span>
+            </h5>
             <p class="text-muted small mb-3">Tentukan kondisi Anda pada butir pemeriksaan berikut secara jujur dan benar.</p>
 
             <div class="table-responsive mb-4">
@@ -370,11 +392,11 @@
             </div>
 
             <!-- SURAT PERNYATAAN PERSETUJUAN VAKSINASI (INFORMED CONSENT) -->
-            <div class="card border-0 mb-4 shadow-sm" style="background-color: #f1f5f9; border-radius: 12px;">
-                <div class="card-body p-4">
-                    <h6 class="fw-bold text-dark mb-3">
-                        <i class="bi bi-shield-check text-primary me-2"></i>
-                        SURAT PERNYATAAN PERSETUJUAN VAKSINASI
+            <div class="card bkk-consent-card mb-4 shadow-sm">
+                <div class="card-body p-3 p-md-4">
+                    <h6 class="fw-bold text-dark mb-3 d-flex align-items-center gap-2">
+                        <i class="bi bi-shield-check fs-5" style="color: var(--bkk-toska-dark);"></i>
+                        <span>SURAT PERNYATAAN PERSETUJUAN VAKSINASI</span>
                     </h6>
                     
                     <p class="text-secondary small mb-3" style="line-height: 1.6; text-align: justify;">
@@ -446,15 +468,15 @@
                     </span>
                 </div>
 
-                <h4 class="fw-bold text-dark mb-2">Pendaftaran Terkirim!</h4>
+                <h4 class="fw-bold text-dark mb-2">Pendaftaran Berhasil Terkirim</h4>
                 <p class="text-muted small mb-4">
-                    Data Anda telah berhasil dicatat ke sistem. Silakan <strong>tangkap layar (screenshot)</strong> nomor registrasi berikut dan tunjukkan kepada petugas di loket verifikasi:
+                    Data Anda telah tercatat ke sistem SI-VAKSIN. Silakan <strong>tangkap layar (screenshot)</strong> nomor registrasi berikut dan tunjukkan kepada petugas di loket verifikasi:
                 </p>
 
                 <!-- Menggunakan data_get agar aman terhadap Array maupun Objek Eloquent -->
                 <div class="p-3 mb-3 border rounded-3 bg-light">
                     <div class="text-secondary small fw-semibold text-uppercase">Nomor Registrasi Anda</div>
-                    <div class="fw-bold text-success fs-3 tracking-wider py-1">
+                    <div class="fw-bold fs-3 font-mono-code py-1" style="color: var(--bkk-toska-dark);">
                         {{ data_get(session('sukses_modal'), 'nomor_registrasi') }}
                     </div>
                     <div class="small text-muted">{{ data_get(session('sukses_modal'), 'nama_paspor') }}</div>

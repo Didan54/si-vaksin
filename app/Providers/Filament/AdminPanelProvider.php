@@ -37,18 +37,20 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
-            ->profile()
+            ->profile(isSimple: false)
             ->databaseNotifications()
             ->databaseNotificationsPolling('5s')
+            ->font('Plus Jakarta Sans')
 
             // 1. PASANG KOMPONEN LOGO RESMI
+            ->brandName('SI-VAKSIN BKK Sorong')
             ->brandLogo(fn () => view('admin.logo'))
-            ->brandLogoHeight('2.6rem')
+            ->brandLogoHeight('2.25rem')
             ->favicon(asset('favicon.ico'))
 
             // 2. SKEMA WARNA TOSKA RESMI KEMENKES / BKK
             ->colors([
-                'primary' => Color::Teal,     // Warna toska utama seperti logo Kemenkes
+                'primary' => Color::Teal,
                 'info'    => Color::Sky,
                 'success' => Color::Emerald,
                 'warning' => Color::Amber,
@@ -56,17 +58,18 @@ class AdminPanelProvider extends PanelProvider
                 'gray'    => Color::Slate,
             ])
 
-            // 3. MUAT CSS KUSTOM (TEMA SNEAT & FONT RESMI KEMENKES)
+            // 3. IDENTITAS INSTANSI DI TOPBAR
+            ->renderHook(
+                PanelsRenderHook::TOPBAR_START,
+                fn () => view('admin.topbar-brand')
+            )
+
+            // 4. MUAT CSS KUSTOM (LIGHT & DARK MODE PARITY)
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn (): HtmlString => new HtmlString('
-                    <link rel="stylesheet" href="' . asset('css/filament-bkk.css') . '">
-                    <style>
-                        html, body, .fi-body, [class*="fi-"] {
-                            font-family: "Segoe UI", Arial, sans-serif !important;
-                        }
-                    </style>
-                ')
+                fn (): HtmlString => new HtmlString(
+                    '<link rel="stylesheet" href="' . asset('css/filament-bkk.css') . '?v=' . @filemtime(public_path('css/filament-bkk.css')) . '">'
+                )
             )
 
             ->sidebarCollapsibleOnDesktop()

@@ -15,6 +15,7 @@ class ListVaksins extends ListRecords
         return [
             Actions\CreateAction::make()
                 ->label('Tambah Vaksin')
+                ->icon('heroicon-o-plus-circle')
                 ->modalHeading('Tambah Layanan Vaksin Baru')
                 ->modalWidth('md'),
         ];

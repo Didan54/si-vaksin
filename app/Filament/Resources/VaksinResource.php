@@ -20,6 +20,7 @@ class VaksinResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-shield-check';
     protected static ?string $navigationLabel = 'Kelola Vaksin';
     protected static ?string $pluralModelLabel = 'Data Vaksin';
+    protected static ?int $navigationSort = 2;
 
     public static function form(Form $form): Form
     {
@@ -42,11 +43,15 @@ class VaksinResource extends Resource
     public static function table(Table $table): Table
     {
         return $table
+            ->striped()
+            ->emptyStateIcon('heroicon-o-shield-check')
+            ->emptyStateHeading('Belum Ada Data Layanan Vaksin')
+            ->emptyStateDescription('Tambahkan jenis layanan vaksinasi internasional agar tersedia pada formulir pendaftaran publik')
             ->columns([
                 TextColumn::make('nama_vaksin')
                     ->label('Nama Layanan Vaksin')
                     ->searchable()
-                    ->weight('bold'),
+                    ->weight('semibold'),
 
                 // Sakelar on/off langsung di tabel
                 ToggleColumn::make('is_aktif')
