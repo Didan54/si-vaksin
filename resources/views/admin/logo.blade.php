@@ -5,13 +5,13 @@
 >
     <img
         src="{{ asset('images/bkksorong1.gif') }}"
-        alt="Logo BKK Kelas II Sorong"
+        alt="Logo Kemenkes BKK Kelas II Sorong"
         class="bkk-brand-logo"
     >
 
     <div
         x-show="!$el.closest('.fi-sidebar') || ($store.sidebar ? $store.sidebar.isOpen : true)"
-        x-transition:enter="transition ease-out duration-200"
+        x-transition:enter="transition ease-out duration-150"
         x-transition:enter-start="opacity-0"
         x-transition:enter-end="opacity-100"
         x-cloak

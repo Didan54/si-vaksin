@@ -5,10 +5,12 @@ namespace App\Providers\Filament;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationGroup;
 use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Facades\FilamentIcon;
 use Filament\View\PanelsRenderHook;
 use Filament\Http\Responses\Auth\Contracts\LoginResponse as LoginResponseContract;
 use App\Filament\Responses\LoginResponse;
@@ -30,6 +32,14 @@ class AdminPanelProvider extends PanelProvider
         $this->app->singleton(LoginResponseContract::class, LoginResponse::class);
     }
 
+    public function boot(): void
+    {
+        FilamentIcon::register([
+            'panels::sidebar.collapse-button' => 'heroicon-o-bars-3-bottom-left',
+            'panels::sidebar.expand-button' => 'heroicon-o-bars-3',
+        ]);
+    }
+
     public function panel(Panel $panel): Panel
     {
         return $panel
@@ -48,7 +58,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogoHeight('2.25rem')
             ->favicon(asset('favicon.ico'))
 
-            // 2. SKEMA WARNA TOSKA RESMI KEMENKES / BKK
+            // 2. SKEMA WARNA MULTI-AKSEN (TEAL, DEEP NAVY, & WARM AMBER/ORANGE)
             ->colors([
                 'primary' => Color::Teal,
                 'info'    => Color::Sky,
@@ -58,13 +68,13 @@ class AdminPanelProvider extends PanelProvider
                 'gray'    => Color::Slate,
             ])
 
-            // 3. IDENTITAS INSTANSI DI TOPBAR
+            // 3. IDENTITAS INSTANSI & TOGGLE SIDEBAR DI TOPBAR
             ->renderHook(
                 PanelsRenderHook::TOPBAR_START,
                 fn () => view('admin.topbar-brand')
             )
 
-            // 4. MUAT CSS KUSTOM (LIGHT & DARK MODE PARITY)
+            // 4. MUAT CSS KUSTOM (DEEP NAVY SIDEBAR, LIGHT & DARK MODE PARITY)
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
                 fn (): HtmlString => new HtmlString(
@@ -73,6 +83,11 @@ class AdminPanelProvider extends PanelProvider
             )
 
             ->sidebarCollapsibleOnDesktop()
+            ->collapsibleNavigationGroups(false)
+            ->navigationGroups([
+                NavigationGroup::make('Manajemen Sistem')
+                    ->collapsible(false),
+            ])
             ->sidebarWidth('17rem')
             ->maxContentWidth('full')
             

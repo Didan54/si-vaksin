@@ -1,21 +1,88 @@
 /* ==========================================================================
-   SI-VAKSIN ADMIN THEME (BKK KELAS II SORONG — LIGHT & DARK MODE PARITY)
+   SI-VAKSIN ADMIN THEME
+   Palette: Deep Navy (#0F2942) + Toska/Teal (#0D9488) + Warm Amber (#F59E0B)
+   Light & Dark Mode Parity — BKK Kelas II Sorong
    ========================================================================== */
 
 :root {
+    --bkk-navy-950: #0b1f35;
+    --bkk-navy-900: #0f2942;
+    --bkk-navy-800: #163a5c;
     --bkk-teal-600: #0d9488;
     --bkk-teal-700: #0f766e;
     --bkk-teal-400: #2dd4bf;
-    --bkk-surface-light: #ffffff;
-    --bkk-bg-light: #f8fafc;
+    --bkk-amber-500: #f59e0b;
+    --bkk-amber-600: #d97706;
+    --bkk-orange-600: #ea580c;
     --bkk-border-light: rgba(15, 23, 42, 0.08);
-    --bkk-surface-dark: #111827;
-    --bkk-bg-dark: #090d16;
     --bkk-border-dark: rgba(255, 255, 255, 0.09);
     --bkk-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* 1. BRAND LOGO & TOPBAR INSTITUTION IDENTITY */
+/* ==========================================================================
+   1. DEEP NAVY SIDEBAR (KONSISTEN DI LIGHT MODE & DARK MODE)
+   ========================================================================== */
+aside.fi-sidebar {
+    background-color: var(--bkk-navy-900) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+aside.fi-sidebar .fi-sidebar-header {
+    height: 64px !important;
+    min-height: 64px !important;
+    background-color: var(--bkk-navy-950) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
+    border-top: 3px solid var(--bkk-teal-600);
+    padding: 0 16px !important;
+    box-shadow: none !important;
+    --tw-ring-shadow: 0 0 #0000 !important;
+}
+
+/* Sembunyikan tombol chevron bawaan di dalam sidebar header pada desktop (>= 1024px) */
+@media (min-width: 1024px) {
+    aside.fi-sidebar .fi-sidebar-header .fi-icon-btn {
+        display: none !important;
+    }
+
+    /* Pastikan logo Kemenkes SELALU tampil utuh & terpusat saat sidebar collapsed */
+    aside.fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-header {
+        padding: 0 10px !important;
+        justify-content: center !important;
+    }
+
+    aside.fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-header > div:first-child {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    aside.fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-header > div:first-child a {
+        display: flex !important;
+        justify-content: center !important;
+        width: 100% !important;
+    }
+
+    aside.fi-sidebar:not(.fi-sidebar-open) .bkk-brand-wrap {
+        justify-content: center !important;
+        gap: 0 !important;
+    }
+
+    aside.fi-sidebar:not(.fi-sidebar-open) .bkk-brand-text {
+        display: none !important;
+    }
+
+    aside.fi-sidebar:not(.fi-sidebar-open) .fi-sidebar-item-button {
+        justify-content: center !important;
+        padding: 10px !important;
+    }
+}
+
+/* ==========================================================================
+   2. BRAND LOGO & TEKS (SIDEBAR vs LOGIN PAGE)
+   ========================================================================== */
 .bkk-brand-wrap {
     display: flex;
     align-items: center;
@@ -30,8 +97,8 @@
 }
 
 .bkk-brand-logo {
-    height: 32px;
-    width: auto;
+    height: 34px;
+    width: 34px;
     object-fit: contain;
     flex-shrink: 0;
 }
@@ -43,34 +110,216 @@
     line-height: 1.15;
 }
 
-.bkk-brand-title {
+/* Di dalam Sidebar Deep Navy */
+aside.fi-sidebar .bkk-brand-title {
     font-size: 15px;
     font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--bkk-teal-700);
+    letter-spacing: 0.03em;
+    color: #ffffff;
     white-space: nowrap;
 }
 
-.bkk-brand-subtitle {
+aside.fi-sidebar .bkk-brand-subtitle {
     font-size: 11px;
     font-weight: 500;
-    color: #64748b;
+    color: #5eead4;
     white-space: nowrap;
     margin-top: 2px;
 }
 
-.dark .bkk-brand-title {
+/* Di halaman Login (luar sidebar) */
+.fi-simple-header .bkk-brand-wrap {
+    justify-content: center;
+    width: auto;
+}
+
+.fi-simple-header .bkk-brand-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--bkk-navy-900);
+}
+
+.fi-simple-header .bkk-brand-subtitle {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--bkk-teal-700);
+    margin-top: 2px;
+}
+
+.dark .fi-simple-header .bkk-brand-title {
+    color: #f8fafc;
+}
+
+.dark .fi-simple-header .bkk-brand-subtitle {
     color: var(--bkk-teal-400);
 }
 
-.dark .bkk-brand-subtitle {
-    color: #94a3b8;
+/* ==========================================================================
+   3. ITEM NAVIGASI SIDEBAR (DEEP NAVY + TEAL PILL + WARM AMBER ACCENT)
+   ========================================================================== */
+aside.fi-sidebar .fi-sidebar-nav {
+    padding: 20px 14px 24px !important;
+}
+
+aside.fi-sidebar .fi-sidebar-nav-groups {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    gap: 20px !important;
+}
+
+aside.fi-sidebar .fi-sidebar-item {
+    margin-bottom: 4px;
+}
+
+aside.fi-sidebar .fi-sidebar-item-button {
+    border-radius: 10px !important;
+    padding: 9px 12px !important;
+    transition: background-color 150ms var(--bkk-ease), color 150ms var(--bkk-ease);
+}
+
+aside.fi-sidebar .fi-sidebar-item-label {
+    color: rgba(241, 245, 249, 0.88) !important;
+    font-size: 13.5px !important;
+    font-weight: 500 !important;
+}
+
+aside.fi-sidebar .fi-sidebar-item-icon {
+    color: #94a3b8 !important;
+    transition: color 150ms var(--bkk-ease);
+}
+
+aside.fi-sidebar .fi-sidebar-item-button:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+aside.fi-sidebar .fi-sidebar-item-button:hover .fi-sidebar-item-label {
+    color: #ffffff !important;
+}
+
+aside.fi-sidebar .fi-sidebar-item-button:hover .fi-sidebar-item-icon {
+    color: #5eead4 !important;
+}
+
+/* Menu Aktif: Toska Solid + Garis Aksen Oranye Hangat */
+aside.fi-sidebar .fi-sidebar-item-active .fi-sidebar-item-button,
+aside.fi-sidebar .fi-sidebar-item-button[aria-current="page"] {
+    background-color: var(--bkk-teal-600) !important;
+    box-shadow: inset 3px 0 0 var(--bkk-amber-500), 0 4px 12px rgba(13, 148, 136, 0.25) !important;
+}
+
+aside.fi-sidebar .fi-sidebar-item-active .fi-sidebar-item-label,
+aside.fi-sidebar .fi-sidebar-item-active .fi-sidebar-item-icon,
+aside.fi-sidebar .fi-sidebar-item-button[aria-current="page"] .fi-sidebar-item-label,
+aside.fi-sidebar .fi-sidebar-item-button[aria-current="page"] .fi-sidebar-item-icon {
+    color: #ffffff !important;
+    font-weight: 600 !important;
+}
+
+/* Grup Navigasi (Tanpa Panah Collapse) */
+aside.fi-sidebar .fi-sidebar-group-button {
+    padding: 6px 10px 4px !important;
+    cursor: default !important;
+}
+
+aside.fi-sidebar .fi-sidebar-group-label {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    color: #94a3b8 !important;
+}
+
+aside.fi-sidebar .fi-sidebar-group-collapse-button {
+    display: none !important;
+}
+
+/* Sub-garis pohon grup di sidebar Deep Navy */
+aside.fi-sidebar .fi-sidebar-item-grouped-border .bg-gray-300 {
+    background-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+aside.fi-sidebar .fi-sidebar-item-grouped-border .bg-gray-400 {
+    background-color: #64748b !important;
+}
+
+aside.fi-sidebar .fi-sidebar-item-active .fi-sidebar-item-grouped-border .bg-primary-600 {
+    background-color: var(--bkk-amber-500) !important;
+}
+
+/* ==========================================================================
+   4. TOPBAR, DESKTOP SIDEBAR TOGGLE & IDENTITAS INSTANSI
+   ========================================================================== */
+.fi-topbar nav {
+    height: 64px;
+    border-top: 3px solid var(--bkk-teal-600);
+    border-bottom: 1px solid var(--bkk-border-light);
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+}
+
+.dark .fi-topbar nav {
+    background-color: rgba(17, 24, 39, 0.94);
+    backdrop-filter: blur(8px);
+    border-top: 3px solid var(--bkk-teal-600);
+    border-bottom: 1px solid var(--bkk-border-dark);
+    box-shadow: none;
+}
+
+.bkk-topbar-start-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.bkk-desktop-sidebar-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+    border: 1px solid var(--bkk-border-light);
+    background-color: #f8fafc;
+    color: var(--bkk-navy-900);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 150ms var(--bkk-ease), border-color 150ms var(--bkk-ease), color 150ms var(--bkk-ease);
+}
+
+@media (min-width: 1024px) {
+    .bkk-desktop-sidebar-toggle {
+        display: inline-flex;
+    }
+}
+
+.bkk-desktop-sidebar-toggle:hover {
+    background-color: rgba(13, 148, 136, 0.1);
+    border-color: rgba(13, 148, 136, 0.35);
+    color: var(--bkk-teal-700);
+}
+
+.dark .bkk-desktop-sidebar-toggle {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-color: var(--bkk-border-dark);
+    color: #cbd5e1;
+}
+
+.dark .bkk-desktop-sidebar-toggle:hover {
+    background-color: rgba(45, 212, 191, 0.14);
+    border-color: rgba(45, 212, 191, 0.35);
+    color: #5eead4;
+}
+
+.bkk-toggle-icon {
+    width: 20px;
+    height: 20px;
 }
 
 .bkk-topbar-identity {
     display: none;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     min-width: 0;
 }
 
@@ -80,15 +329,12 @@
     }
 }
 
-.bkk-topbar-divider {
-    width: 1px;
-    height: 24px;
-    background-color: var(--bkk-border-light);
+.bkk-topbar-accent {
+    width: 3px;
+    height: 26px;
+    border-radius: 9999px;
+    background-color: var(--bkk-amber-500);
     flex-shrink: 0;
-}
-
-.dark .bkk-topbar-divider {
-    background-color: var(--bkk-border-dark);
 }
 
 .bkk-topbar-copy {
@@ -99,7 +345,7 @@
 .bkk-topbar-org {
     font-size: 13px;
     font-weight: 600;
-    color: #0f172a;
+    color: var(--bkk-navy-900);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -107,7 +353,7 @@
 
 .bkk-topbar-dept {
     font-size: 11px;
-    font-weight: 400;
+    font-weight: 500;
     color: #64748b;
     white-space: nowrap;
     overflow: hidden;
@@ -123,43 +369,13 @@
     color: #94a3b8;
 }
 
-/* 2. TOPBAR & SIDEBAR HEADER (LIGHT + DARK PARITY) */
-.fi-topbar nav {
-    height: 64px;
-    border-bottom: 1px solid var(--bkk-border-light);
-    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-}
-
-.dark .fi-topbar nav {
-    background-color: rgba(17, 24, 39, 0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--bkk-border-dark);
-    box-shadow: none;
-}
-
-.fi-sidebar-header {
-    height: 64px;
-    min-height: 64px;
-    border-bottom: 1px solid var(--bkk-border-light);
-    padding: 0 16px;
-}
-
-.dark .fi-sidebar-header {
-    border-bottom: 1px solid var(--bkk-border-dark);
-}
-
-.fi-sidebar-header .fi-icon-btn {
-    border-radius: 8px;
-    transition: background-color 150ms var(--bkk-ease), color 150ms var(--bkk-ease);
-}
-
-/* Pastikan tombol notifikasi & user menu di topbar selalu kontras */
+/* Tombol notifikasi & user menu topbar tetap kontras di kedua mode */
 .fi-topbar .fi-icon-btn {
     color: #475569;
 }
 
 .fi-topbar .fi-icon-btn:hover {
-    color: #0f172a;
+    color: var(--bkk-navy-900);
     background-color: rgba(15, 23, 42, 0.05);
 }
 
@@ -172,81 +388,19 @@
     background-color: rgba(255, 255, 255, 0.08);
 }
 
-/* 3. NAVIGATION SIDEBAR ITEMS (QUIET CHROME + CRISP ACCENT) */
-.fi-sidebar-nav {
-    padding-top: 20px;
-    padding-bottom: 24px;
-}
-
-.fi-sidebar-item {
-    margin-bottom: 4px;
-}
-
-.fi-sidebar-item-button {
-    border-radius: 10px;
-    padding: 9px 12px;
-    font-size: 13.5px;
-    font-weight: 500;
-    transition: background-color 150ms var(--bkk-ease), color 150ms var(--bkk-ease);
-}
-
-.fi-sidebar-item-button:hover {
-    background-color: rgba(13, 148, 136, 0.08);
-}
-
-.dark .fi-sidebar-item-button:hover {
-    background-color: rgba(45, 212, 191, 0.1);
-}
-
-.fi-sidebar-item-active .fi-sidebar-item-button,
-.fi-sidebar-item-button[aria-current="page"] {
-    background-color: var(--bkk-teal-600) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-}
-
-.dark .fi-sidebar-item-active .fi-sidebar-item-button,
-.dark .fi-sidebar-item-button[aria-current="page"] {
-    background-color: rgba(13, 148, 136, 0.24) !important;
-    box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.35);
-}
-
-.fi-sidebar-item-active .fi-sidebar-item-button .fi-sidebar-item-label,
-.fi-sidebar-item-active .fi-sidebar-item-button .fi-sidebar-item-icon,
-.fi-sidebar-item-button[aria-current="page"] .fi-sidebar-item-label,
-.fi-sidebar-item-button[aria-current="page"] .fi-sidebar-item-icon {
-    color: #ffffff !important;
-    font-weight: 600 !important;
-}
-
-.dark .fi-sidebar-item-active .fi-sidebar-item-button .fi-sidebar-item-label,
-.dark .fi-sidebar-item-active .fi-sidebar-item-button .fi-sidebar-item-icon,
-.dark .fi-sidebar-item-button[aria-current="page"] .fi-sidebar-item-label,
-.dark .fi-sidebar-item-button[aria-current="page"] .fi-sidebar-item-icon {
-    color: #5eead4 !important;
-}
-
-.fi-sidebar-group-label {
-    font-size: 11.5px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    color: #64748b;
-}
-
-.dark .fi-sidebar-group-label {
-    color: #94a3b8;
-}
-
-/* 4. STAT CARDS & SOFT BADGE ICONS */
+/* ==========================================================================
+   5. STAT CARDS MULTI-AKSEN (TEAL, WARM AMBER, NAVY-SKY, EMERALD)
+   ========================================================================== */
 .fi-wi-stats-overview-stat {
     border-radius: 14px !important;
     border: 1px solid var(--bkk-border-light) !important;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
     transition: transform 160ms var(--bkk-ease), border-color 160ms var(--bkk-ease), box-shadow 160ms var(--bkk-ease);
 }
 
 .fi-wi-stats-overview-stat:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07) !important;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.07) !important;
 }
 
 .dark .fi-wi-stats-overview-stat {
@@ -255,71 +409,85 @@
 }
 
 .dark .fi-wi-stats-overview-stat:hover {
-    border-color: rgba(255, 255, 255, 0.16) !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
     box-shadow: none !important;
 }
 
 .fi-wi-stats-overview-stat-value {
     font-variant-numeric: tabular-nums;
-    font-weight: 600 !important;
+    font-weight: 700 !important;
     letter-spacing: -0.02em;
 }
 
 .fi-wi-stats-overview-stat-icon {
-    width: 32px !important;
-    height: 32px !important;
-    padding: 6px;
-    border-radius: 8px;
+    width: 34px !important;
+    height: 34px !important;
+    padding: 7px;
+    border-radius: 9px;
     box-sizing: border-box;
     flex-shrink: 0;
 }
 
+/* Aksen 1: Toska (Total Pendaftar) */
+.bkk-stat-primary {
+    border-top: 3px solid var(--bkk-teal-600) !important;
+}
 .bkk-stat-primary .fi-wi-stats-overview-stat-icon {
     background-color: rgba(13, 148, 136, 0.12);
-    color: #0f766e;
+    color: var(--bkk-teal-700);
 }
-
 .dark .bkk-stat-primary .fi-wi-stats-overview-stat-icon {
     background-color: rgba(45, 212, 191, 0.14);
     color: #5eead4;
 }
 
+/* Aksen 2: Oranye Hangat / Amber (Menunggu Verifikasi) */
+.bkk-stat-warning {
+    border-top: 3px solid var(--bkk-amber-500) !important;
+}
 .bkk-stat-warning .fi-wi-stats-overview-stat-icon {
-    background-color: rgba(217, 119, 6, 0.12);
+    background-color: rgba(245, 158, 11, 0.14);
     color: #b45309;
 }
-
 .dark .bkk-stat-warning .fi-wi-stats-overview-stat-icon {
     background-color: rgba(251, 191, 36, 0.14);
     color: #fcd34d;
 }
 
+/* Aksen 3: Navy/Sky (Kunjungan Hari Ini) */
+.bkk-stat-info {
+    border-top: 3px solid #0284c7 !important;
+}
 .bkk-stat-info .fi-wi-stats-overview-stat-icon {
     background-color: rgba(2, 132, 199, 0.12);
     color: #0369a1;
 }
-
 .dark .bkk-stat-info .fi-wi-stats-overview-stat-icon {
     background-color: rgba(56, 189, 248, 0.14);
     color: #7dd3fc;
 }
 
+/* Aksen 4: Emerald (Berkas Disetujui) */
+.bkk-stat-success {
+    border-top: 3px solid #059669 !important;
+}
 .bkk-stat-success .fi-wi-stats-overview-stat-icon {
     background-color: rgba(5, 150, 105, 0.12);
     color: #047857;
 }
-
 .dark .bkk-stat-success .fi-wi-stats-overview-stat-icon {
     background-color: rgba(52, 211, 153, 0.14);
     color: #6ee7b7;
 }
 
-/* 5. TABLES, SECTIONS, & DARK MODE SEARCH PLACEHOLDER */
+/* ==========================================================================
+   6. TABLES, SECTIONS, & DARK MODE SEARCH PLACEHOLDER
+   ========================================================================== */
 .fi-ta-ctn,
 .fi-section {
     border-radius: 14px !important;
     border: 1px solid var(--bkk-border-light) !important;
-    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
 }
 
 .dark .fi-ta-ctn,
@@ -346,7 +514,9 @@
     opacity: 1 !important;
 }
 
-/* 6. EMPTY STATE CHART CONTAINER */
+/* ==========================================================================
+   7. EMPTY STATE CHART CONTAINER
+   ========================================================================== */
 .bkk-chart-empty {
     display: flex;
     flex-direction: column;
@@ -365,7 +535,7 @@
     height: 48px;
     border-radius: 9999px;
     background-color: rgba(13, 148, 136, 0.1);
-    color: #0f766e;
+    color: var(--bkk-teal-700);
     margin-bottom: 12px;
 }
 
@@ -396,17 +566,20 @@
     color: #94a3b8;
 }
 
-/* 7. PROFILE & AUTH CARD POLISH */
+/* ==========================================================================
+   8. LOGIN & MODAL BERKAS SINKARKES (LIGHT & DARK PARITY)
+   ========================================================================== */
 .fi-simple-main {
     border-radius: 16px !important;
     border: 1px solid var(--bkk-border-light) !important;
+    border-top: 4px solid var(--bkk-teal-600) !important;
 }
 
 .dark .fi-simple-main {
     border: 1px solid var(--bkk-border-dark) !important;
+    border-top: 4px solid var(--bkk-teal-600) !important;
 }
 
-/* 8. MODAL BERKAS SINKARKES (LIGHT & DARK PARITY) */
 .bkk-modal-files {
     display: flex;
     flex-direction: column;
@@ -482,10 +655,10 @@
 .bkk-modal-file-missing {
     font-size: 12px;
     font-weight: 600;
-    color: #dc2626;
+    color: var(--bkk-orange-600);
     white-space: nowrap;
 }
 
 .dark .bkk-modal-file-missing {
-    color: #f87171;
+    color: #fb923c;
 }
